@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  --color-primary: #00b14f; /* Grab Emerald Green */
+  --color-success: #00b14f; /* Grab Success Green */
+  --color-warning: #ffb800; /* Grab Yellow */
+  --color-error: #f43f5e;
+  
+  --color-slate-950: #01130a; /* Darker Green-tinted Slate */
+  --color-slate-900: #021a0f;
+  --color-slate-800: #052c1a;
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  --animation-shimmer: shimmer 2s infinite linear;
+}
+
+:root {
+  --background: #01130a;
+  --foreground: #f8fafc;
+  --card: #021a0f;
+  --card-foreground: #f8fafc;
+  --border: #052c1a;
+  --primary: #00b14f;
+  --success: #00b14f;
+  --warning: #ffb800;
+  --error: #f43f5e;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+.glass-panel {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+.glow-effect {
+  position: relative;
+}
+
+.glow-effect::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--primary), var(--success), var(--primary));
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glow-effect:hover::before {
+  opacity: 0.3;
+}

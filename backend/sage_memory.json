@@ -1,0 +1,980 @@
+[
+  {
+    "timestamp": 1778930882.6800804,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js make currency code configurable parameter",
+    "issue": "Make currency code configurable parameter",
+    "resolution": "`currency_code: currency || 'SGD'`"
+  },
+  {
+    "timestamp": 1778930882.6820672,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js add proper error handling and response validation",
+    "issue": "Add proper error handling and response validation",
+    "resolution": "`return fetch('/api/pay', { method: 'POST', body: JSON.stringify({ amount, currency_code: currency || 'SGD' }), headers: { 'Content-Type': 'application/json' } }).then(res => { if (!res.ok) throw new Error('Payment failed'); return res.json(); });`"
+  },
+  {
+    "timestamp": 1778934867.7535324,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js add validation for amount parameter to ensure it's a positive number",
+    "issue": "Add validation for amount parameter to ensure it's a positive number",
+    "resolution": "```if (typeof amount !== 'number' || amount <= 0) { throw new Error('Invalid amount provided'); }```"
+  },
+  {
+    "timestamp": 1778934867.754747,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js replace hardcoded 'sgd' with configurable currency code from details",
+    "issue": "Replace hardcoded 'SGD' with configurable currency code from details",
+    "resolution": "```currency_code: details.currency_code || 'SGD'```"
+  },
+  {
+    "timestamp": 1778934869.7835069,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js add validation for method field to prevent invalid payment methods",
+    "issue": "Add validation for method field to prevent invalid payment methods",
+    "resolution": "```if (!details.method || !['GrabPay', 'CreditCard', 'PayNow'].includes(details.method)) { throw new Error('Invalid payment method'); }```"
+  },
+  {
+    "timestamp": 1778934869.7854784,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js add validation for amount to ensure it's a positive number",
+    "issue": "Add validation for amount to ensure it's a positive number",
+    "resolution": "```if (typeof amount !== 'number' || amount <= 0) { throw new Error('Invalid amount provided'); }```"
+  },
+  {
+    "timestamp": 1778934883.3169217,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js add input validation for amount and payment method fields to match test expectations",
+    "issue": "Add input validation for amount and payment method fields to match test expectations",
+    "resolution": "```javascript"
+  },
+  {
+    "timestamp": 1778934884.0743098,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js add validation for amount and payment method fields to match test expectations",
+    "issue": "Add validation for amount and payment method fields to match test expectations",
+    "resolution": "```javascript"
+  },
+  {
+    "timestamp": 1778935684.7244232,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js make currency configurable and validate against supported currencies",
+    "issue": "Make currency configurable and validate against supported currencies",
+    "resolution": "```currency_code: currency || 'SGD'```"
+  },
+  {
+    "timestamp": 1778935684.7281566,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js add currency validation logic",
+    "issue": "Add currency validation logic",
+    "resolution": "```if (!['SGD', 'MYR'].includes(currency)) { throw new Error('Unsupported currency'); }```"
+  },
+  {
+    "timestamp": 1778935687.739972,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js make currency configurable instead of hardcoded",
+    "issue": "Make currency configurable instead of hardcoded",
+    "resolution": "`currency_code: currency || 'SGD'`"
+  },
+  {
+    "timestamp": 1778935687.7418852,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js add input validation for amount parameter",
+    "issue": "Add input validation for amount parameter",
+    "resolution": "`if (typeof amount !== 'number' || amount <= 0) throw new Error('Invalid amount');`"
+  },
+  {
+    "timestamp": 1778938498.9742694,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js restrict priority fee application to delivery service only",
+    "issue": "Restrict priority fee application to delivery service only",
+    "resolution": "`const priorityFee = sourceState.priority && sourceState.service === 'delivery' && subtotal > 0 ? 1.2 : 0;`"
+  },
+  {
+    "timestamp": 1778938498.976262,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js reset order timer before setting new one in checkout",
+    "issue": "Reset order timer before setting new one in checkout",
+    "resolution": "`clearOrderTimer(); orderTimer = globalThis.setTimeout(advanceOrder, 1200);`"
+  },
+  {
+    "timestamp": 1778938498.9778666,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js ensure priority checkbox is properly handled for both services",
+    "issue": "Ensure priority checkbox is properly handled for both services",
+    "resolution": "`if (priority) { priority.addEventListener('change', (ev) => { state.priority = ev.target.checked; render(); }); }`"
+  },
+  {
+    "timestamp": 1778942151.6025896,
+    "keywords": "utkarsh-1912/grab-hack-test payment/api.go replace hardcoded credentials with configurable parameters",
+    "issue": "Replace hardcoded credentials with configurable parameters",
+    "resolution": "```go"
+  },
+  {
+    "timestamp": 1778942151.6086442,
+    "keywords": "utkarsh-1912/grab-hack-test payment/api.go properly serialize payment details to json body",
+    "issue": "Properly serialize payment details to JSON body",
+    "resolution": "```go"
+  },
+  {
+    "timestamp": 1778942164.4185412,
+    "keywords": "utkarsh-1912/grab-hack-test payment/api.go replace hardcoded credentials with configurable parameters",
+    "issue": "Replace hardcoded credentials with configurable parameters",
+    "resolution": "```go"
+  },
+  {
+    "timestamp": 1778942164.4357834,
+    "keywords": "utkarsh-1912/grab-hack-test payment/api.go properly serialize payment details into request body",
+    "issue": "Properly serialize payment details into request body",
+    "resolution": "```go"
+  },
+  {
+    "timestamp": 1778942189.063647,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id assertions with dynamic lookup to avoid brittle tests",
+    "issue": "Replace hardcoded restaurant ID assertions with dynamic lookup to avoid brittle tests",
+    "resolution": "`const burgerResults = filteredRestaurants({ ...baseState, query: 'burger' }); assert.ok(burgerResults.length > 0); assert.equal(burgerResults[0].id, 'supper-club');`"
+  },
+  {
+    "timestamp": 1778942189.068209,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add comprehensive edge case testing for empty cart scenario",
+    "issue": "Add comprehensive edge case testing for empty cart scenario",
+    "resolution": "`test('handles edge case: empty cart', () => { const result = totals({ ...baseState, cart: {} }); assert.equal(result.subtotal, 0); assert.equal(result.deliveryFee, 0); assert.equal(result.serviceFee, 0.8); assert.equal(result.priorityFee, 0); assert.equal(result.discount, 0); assert.equal(result.total, 0.8); });`"
+  },
+  {
+    "timestamp": 1778942194.1580477,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id assertions with length checks and direct indexing to avoid brittle tests",
+    "issue": "Replace hardcoded restaurant ID assertions with length checks and direct indexing to avoid brittle tests",
+    "resolution": "```javascript"
+  },
+  {
+    "timestamp": 1778947097.3574107,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace brittle `.at(0)` access with length check and `some()` to verify existence of expected restaurant id",
+    "issue": "Replace brittle `.at(0)` access with length check and `some()` to verify existence of expected restaurant ID",
+    "resolution": "`assert.ok(burgerResults.length > 0); assert.ok(burgerResults.some(r => r.id === 'supper-club'));`"
+  },
+  {
+    "timestamp": 1778947097.363364,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js apply same improvement for vegetarian query results",
+    "issue": "Apply same improvement for vegetarian query results",
+    "resolution": "`assert.ok(vegResults.length > 0); assert.ok(vegResults.some(r => r.id === 'green-tiffin'));`"
+  },
+  {
+    "timestamp": 1778947097.3706012,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js apply same improvement for laksa query results",
+    "issue": "Apply same improvement for laksa query results",
+    "resolution": "`assert.ok(laksaResults.length > 0); assert.ok(laksaResults.some(r => r.id === 'noodle-hour'));`"
+  },
+  {
+    "timestamp": 1778947106.3524868,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace brittle `.at(0)` access with length check and `some()` for better resilience against ordering changes",
+    "issue": "Replace brittle `.at(0)` access with length check and `some()` for better resilience against ordering changes",
+    "resolution": "`assert.ok(burgerResults.length > 0); assert.ok(burgerResults.some(r => r.id === 'supper-club'));`"
+  },
+  {
+    "timestamp": 1778947106.3583937,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js apply same fix to vegetarian query assertion",
+    "issue": "Apply same fix to vegetarian query assertion",
+    "resolution": "`assert.ok(vegResults.length > 0); assert.ok(vegResults.some(r => r.id === 'green-tiffin'));`"
+  },
+  {
+    "timestamp": 1778947106.3628852,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js apply same fix to laksa query assertion",
+    "issue": "Apply same fix to laksa query assertion",
+    "resolution": "`assert.ok(laksaResults.length > 0); assert.ok(laksaResults.some(r => r.id === 'noodle-hour'));`"
+  },
+  {
+    "timestamp": 1778947593.1665132,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded index access with dynamic lookup using `.some()` to ensure robustness against ordering changes",
+    "issue": "Replace hardcoded index access with dynamic lookup using `.some()` to ensure robustness against ordering changes",
+    "resolution": "`assert.ok(burgerResults.some(r => r.id === 'supper-club'));`"
+  },
+  {
+    "timestamp": 1778947593.1711135,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js improve assertion clarity by checking length before accessing elements",
+    "issue": "Improve assertion clarity by checking length before accessing elements",
+    "resolution": "`assert.ok(vegResults.length > 0); assert.ok(vegResults.some(r => r.id === 'green-tiffin'));`"
+  },
+  {
+    "timestamp": 1778947593.1756427,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add more comprehensive validation for empty query handling",
+    "issue": "Add more comprehensive validation for empty query handling",
+    "resolution": "`assert.ok(results.length >= 0); // Should return all or some restaurants`"
+  },
+  {
+    "timestamp": 1778947906.4709518,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace direct assertion on first item with length check before accessing index to prevent potential runtime errors",
+    "issue": "Replace direct assertion on first item with length check before accessing index to prevent potential runtime errors",
+    "resolution": "`assert.ok(burgerResults.length > 0); assert.equal(burgerResults[0].id, 'supper-club');`"
+  },
+  {
+    "timestamp": 1778947906.4746299,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add similar safety checks for vegetarian and laksa queries to maintain consistency",
+    "issue": "Add similar safety checks for vegetarian and laksa queries to maintain consistency",
+    "resolution": "`assert.ok(vegResults.length > 0); assert.equal(vegResults[0].id, 'green-tiffin');` and `assert.ok(laksaResults.length > 0); assert.equal(laksaResults[0].id, 'noodle-hour');`"
+  },
+  {
+    "timestamp": 1778947909.821364,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace direct assertion with length check before accessing first element to prevent potential runtime errors",
+    "issue": "Replace direct assertion with length check before accessing first element to prevent potential runtime errors",
+    "resolution": "`assert.ok(burgerResults.length > 0); assert.equal(burgerResults[0].id, 'supper-club');`"
+  },
+  {
+    "timestamp": 1778947909.824223,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add similar safety check for vegetarian query results",
+    "issue": "Add similar safety check for vegetarian query results",
+    "resolution": "`assert.ok(vegResults.length > 0); assert.equal(vegResults[0].id, 'green-tiffin');`"
+  },
+  {
+    "timestamp": 1778947909.8266761,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add similar safety check for laksa query results",
+    "issue": "Add similar safety check for laksa query results",
+    "resolution": "`assert.ok(laksaResults.length > 0); assert.equal(laksaResults[0].id, 'noodle-hour');`"
+  },
+  {
+    "timestamp": 1778952374.2440202,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `selectedrestaurantid`",
+    "issue": "Missing space after colon in `selectedRestaurantId`",
+    "resolution": "`selectedRestaurantId:'midnight-wok',`"
+  },
+  {
+    "timestamp": 1778952374.2465315,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add test for logical drift in `totals` function",
+    "issue": "Add test for logical drift in `totals` function",
+    "resolution": "Add a test case to ensure the `totals` function aligns with business rules."
+  },
+  {
+    "timestamp": 1778952375.1544023,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js extra space in `basestate` object",
+    "issue": "Extra space in `baseState` object",
+    "resolution": "`selectedRestaurantId:'midnight-wok',`"
+  },
+  {
+    "timestamp": 1778952400.7543054,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js extra space in `basestate` object",
+    "issue": "Extra space in `baseState` object",
+    "resolution": "`selectedRestaurantId:'midnight-wok'` should be `selectedRestaurantId:'midnight-wok'`"
+  },
+  {
+    "timestamp": 1778952579.0957,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id assertions with length checks and direct indexing to avoid brittle tests",
+    "issue": "Replace hardcoded restaurant ID assertions with length checks and direct indexing to avoid brittle tests",
+    "resolution": "```javascript"
+  },
+  {
+    "timestamp": 1778952777.047213,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id assertions with length checks and direct indexing to avoid brittle tests",
+    "issue": "Replace hardcoded restaurant ID assertions with length checks and direct indexing to avoid brittle tests",
+    "resolution": "`const burgerResults = filteredRestaurants({...baseState, query: 'burger' }); assert.ok(burgerResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778952777.0496447,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id assertions with length checks and direct indexing to avoid brittle tests",
+    "issue": "Replace hardcoded restaurant ID assertions with length checks and direct indexing to avoid brittle tests",
+    "resolution": "`const veggieResults = filteredRestaurants({...baseState, query: 'vegetarian' }); assert.ok(veggieResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778952777.0525393,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id assertions with length checks and direct indexing to avoid brittle tests",
+    "issue": "Replace hardcoded restaurant ID assertions with length checks and direct indexing to avoid brittle tests",
+    "resolution": "`const laksaResults = filteredRestaurants({...baseState, query: 'laksa' }); assert.ok(laksaResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778952777.9814866,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js change assertion to check length instead of specific ids",
+    "issue": "Change assertion to check length instead of specific IDs",
+    "resolution": "`assert.ok(burgerResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778952777.98386,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js change assertion to check length instead of specific ids",
+    "issue": "Change assertion to check length instead of specific IDs",
+    "resolution": "`assert.ok(veggieResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778952777.9859266,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js change assertion to check length instead of specific ids",
+    "issue": "Change assertion to check length instead of specific IDs",
+    "resolution": "`assert.ok(laksaResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778952942.7695599,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js inconsistent spacing around the colon in the `selectedrestaurantid` property.",
+    "issue": "Inconsistent spacing around the colon in the `selectedRestaurantId` property.",
+    "resolution": "Replace `selectedRestaurantId:'midnight-wok'` with `selectedRestaurantId: 'midnight-wok'`"
+  },
+  {
+    "timestamp": 1778952942.7871482,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js inconsistent spacing around the colon in the `cart` property.",
+    "issue": "Inconsistent spacing around the colon in the `cart` property.",
+    "resolution": "Replace `cart: { 'mw-1': 2,'mw-3': 1 }` with `cart: {'mw-1': 2,'mw-3': 1 }`"
+  },
+  {
+    "timestamp": 1778952956.039201,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js remove extra space in the `basestate` object.",
+    "issue": "Remove extra space in the `baseState` object.",
+    "resolution": "`selectedRestaurantId:'midnight-wok'` should be `selectedRestaurantId:'midnight-wok'`"
+  },
+  {
+    "timestamp": 1778953008.2385843,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `selectedrestaurantid`",
+    "issue": "Missing space after colon in `selectedRestaurantId`",
+    "resolution": "`selectedRestaurantId:'midnight-wok',`"
+  },
+  {
+    "timestamp": 1778953008.2433047,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `query`",
+    "issue": "Missing space after colon in `query`",
+    "resolution": "`query: '',`"
+  },
+  {
+    "timestamp": 1778953008.247451,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `query`",
+    "issue": "Missing space after colon in `query`",
+    "resolution": "`query: 'burger'`"
+  },
+  {
+    "timestamp": 1778953008.251388,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `query`",
+    "issue": "Missing space after colon in `query`",
+    "resolution": "`query: 'vegetarian'`"
+  },
+  {
+    "timestamp": 1778953008.2550173,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `query`",
+    "issue": "Missing space after colon in `query`",
+    "resolution": "`query: 'laksa'`"
+  },
+  {
+    "timestamp": 1778953008.2606795,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `query`",
+    "issue": "Missing space after colon in `query`",
+    "resolution": "`query: 'missing dish'`"
+  },
+  {
+    "timestamp": 1778953008.2641408,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `cart`",
+    "issue": "Missing space after colon in `cart`",
+    "resolution": "`cart: {'mw-1': 2, 'mw-3': 1 }`"
+  },
+  {
+    "timestamp": 1778953008.2679017,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `service`",
+    "issue": "Missing space after colon in `service`",
+    "resolution": "`service: 'pickup',`"
+  },
+  {
+    "timestamp": 1778953008.2716506,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `promo`",
+    "issue": "Missing space after colon in `promo`",
+    "resolution": "`promo:'supper5',`"
+  },
+  {
+    "timestamp": 1778953008.2749622,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `query`",
+    "issue": "Missing space after colon in `query`",
+    "resolution": "`query: ''`"
+  },
+  {
+    "timestamp": 1778953008.2781343,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `query`",
+    "issue": "Missing space after colon in `query`",
+    "resolution": "`query: null`"
+  },
+  {
+    "timestamp": 1778953009.670727,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add test case for handling empty query in `filteredrestaurants` function",
+    "issue": "Add test case for handling empty query in `filteredRestaurants` function",
+    "resolution": "`test('handles empty query in filteredRestaurants', () => { const results = filteredRestaurants({...baseState, query: '' }); assert.equal(results.length, restaurants.length); });`"
+  },
+  {
+    "timestamp": 1778953009.6753001,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add test case for handling unexpected input in `filteredrestaurants` function",
+    "issue": "Add test case for handling unexpected input in `filteredRestaurants` function",
+    "resolution": "`test('handles unexpected input in filteredRestaurants', () => { const results = filteredRestaurants({...baseState, query: null }); assert.equal(results.length, 0); });`"
+  },
+  {
+    "timestamp": 1778953913.7199998,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js inconsistent spacing around colon in object property",
+    "issue": "Inconsistent spacing around colon in object property",
+    "resolution": "Replace `selectedRestaurantId:'midnight-wok',` with `selectedRestaurantId: 'midnight-wok',`"
+  },
+  {
+    "timestamp": 1778953913.7253375,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js inconsistent spacing around colon in object property",
+    "issue": "Inconsistent spacing around colon in object property",
+    "resolution": "Replace `promo:'supper5',` with `promo: 'supper5',`"
+  },
+  {
+    "timestamp": 1778953988.4933257,
+    "keywords": "utkarsh-1912/grab-hack-test `test/app.test.js` inconsistent spacing around the `selectedrestaurantid` assignment",
+    "issue": "Inconsistent spacing around the `selectedRestaurantId` assignment",
+    "resolution": "`selectedRestaurantId:'midnight-wok',`"
+  },
+  {
+    "timestamp": 1778953989.9457598,
+    "keywords": "utkarsh-1912/grab-hack-test `test/app.test.js` trailing space in `basestate` object",
+    "issue": "Trailing space in `baseState` object",
+    "resolution": "Remove the trailing space after `'midnight-wok'`."
+  },
+  {
+    "timestamp": 1778953989.9496477,
+    "keywords": "utkarsh-1912/grab-hack-test `test/app.test.js` add a comment to clarify the purpose of the new edge case test",
+    "issue": "Add a comment to clarify the purpose of the new edge case test",
+    "resolution": "Add a comment explaining the purpose of the new edge case test."
+  },
+  {
+    "timestamp": 1778954017.4059,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `selectedrestaurantid`",
+    "issue": "Missing space after colon in `selectedRestaurantId`",
+    "resolution": "`selectedRestaurantId:'midnight-wok',`"
+  },
+  {
+    "timestamp": 1778954017.4098282,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js improve readability of assertions in edge case tests",
+    "issue": "Improve readability of assertions in edge case tests",
+    "resolution": "```js"
+  },
+  {
+    "timestamp": 1778954161.038067,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js remove hardcoded currency and add parameter for currency",
+    "issue": "Remove hardcoded currency and add parameter for currency",
+    "resolution": "`export const processPayment = (amount, currency_code) => { return fetch('/api/pay', { method: 'POST', body: JSON.stringify({ amount, currency_code }) }); };`"
+  },
+  {
+    "timestamp": 1778954161.0451827,
+    "keywords": "utkarsh-1912/grab-hack-test test/payment.test.js add test coverage for processpayment function",
+    "issue": "Add test coverage for processPayment function",
+    "resolution": "`import { processPayment } from '../src/PaymentGate'; describe('PaymentGate', () => { it('should process payment with correct parameters', async () => { const mockFetch = jest.fn(); global.fetch = mockFetch; await processPayment(100, 'SGD'); expect(mockFetch).toHaveBeenCalledWith('/api/pay', { method: 'POST', body: JSON.stringify({ amount: 100, currency_code: 'SGD' }) }); }); });`"
+  },
+  {
+    "timestamp": 1778954229.5754764,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js avoid hardcoding currency code",
+    "issue": "Avoid hardcoding currency code",
+    "resolution": "`currency_code: details.currency_code || 'SGD'`"
+  },
+  {
+    "timestamp": 1778954229.5808465,
+    "keywords": "utkarsh-1912/grab-hack-test test/payment.test.js add tests for processpayment function",
+    "issue": "Add tests for processPayment function",
+    "resolution": "```js"
+  },
+  {
+    "timestamp": 1778956032.5164595,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js add validation for the amount and currency_code fields to prevent invalid payments.",
+    "issue": "Add validation for the amount and currency_code fields to prevent invalid payments.",
+    "resolution": "```js"
+  },
+  {
+    "timestamp": 1778956032.5193944,
+    "keywords": "utkarsh-1912/grab-hack-test test/payment.test.js add test cases to cover the new processpayment function.",
+    "issue": "Add test cases to cover the new processPayment function.",
+    "resolution": "```js"
+  },
+  {
+    "timestamp": 1778957666.4027636,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js change specific id checks to more robust assertions.",
+    "issue": "Change specific ID checks to more robust assertions.",
+    "resolution": "`const burgerResults = filteredRestaurants({...baseState, query: 'burger' }); assert.ok(burgerResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778957666.4073439,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js change specific id checks to more robust assertions.",
+    "issue": "Change specific ID checks to more robust assertions.",
+    "resolution": "`const veggieResults = filteredRestaurants({...baseState, query:'vegetarian' }); assert.ok(veggieResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778957666.4097614,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js change specific id checks to more robust assertions.",
+    "issue": "Change specific ID checks to more robust assertions.",
+    "resolution": "`const laksaResults = filteredRestaurants({...baseState, query: 'laksa' }); assert.ok(laksaResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778957829.2810302,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant ids with length checks.",
+    "issue": "Replace hardcoded restaurant IDs with length checks.",
+    "resolution": "`assert.ok(burgerResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778957829.2839863,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add edge case for empty cart in totals function.",
+    "issue": "Add edge case for empty cart in totals function.",
+    "resolution": "`const emptyCartResult = totals({...baseState, cart: {} });`"
+  },
+  {
+    "timestamp": 1778957857.0837855,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `selectedrestaurantid`",
+    "issue": "Missing space after colon in `selectedRestaurantId`",
+    "resolution": "`selectedRestaurantId:'midnight-wok',`"
+  },
+  {
+    "timestamp": 1778957857.0867584,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `query`",
+    "issue": "Missing space after colon in `query`",
+    "resolution": "`query: '',`"
+  },
+  {
+    "timestamp": 1778957857.0899234,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `service`",
+    "issue": "Missing space after colon in `service`",
+    "resolution": "`service: 'delivery',`"
+  },
+  {
+    "timestamp": 1778957857.093187,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `paymentmethod`",
+    "issue": "Missing space after colon in `paymentMethod`",
+    "resolution": "`paymentMethod: 'GrabPay',`"
+  },
+  {
+    "timestamp": 1778957857.0973334,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `query`",
+    "issue": "Missing space after colon in `query`",
+    "resolution": "`query: 'burger'`"
+  },
+  {
+    "timestamp": 1778957857.1005473,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `query`",
+    "issue": "Missing space after colon in `query`",
+    "resolution": "`query:'vegetarian'`"
+  },
+  {
+    "timestamp": 1778957857.103915,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `query`",
+    "issue": "Missing space after colon in `query`",
+    "resolution": "`query: 'laksa'`"
+  },
+  {
+    "timestamp": 1778957857.109499,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `query`",
+    "issue": "Missing space after colon in `query`",
+    "resolution": "`query:'missing dish'`"
+  },
+  {
+    "timestamp": 1778957857.1135266,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `cart`",
+    "issue": "Missing space after colon in `cart`",
+    "resolution": "`cart: {'mw-1': 2,'mw-3': 1}`"
+  },
+  {
+    "timestamp": 1778957857.1169422,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after colon in `promo`",
+    "issue": "Missing space after colon in `promo`",
+    "resolution": "`promo:'supper5'`"
+  },
+  {
+    "timestamp": 1778957862.559558,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js changed `assert.equal` to `assert.ok` for checking array length",
+    "issue": "Changed `assert.equal` to `assert.ok` for checking array length",
+    "resolution": "`assert.ok(burgerResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778957862.5629015,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js changed `assert.equal` to `assert.ok` for checking array length",
+    "issue": "Changed `assert.equal` to `assert.ok` for checking array length",
+    "resolution": "`assert.ok(veggieResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778957862.5675697,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js changed `assert.equal` to `assert.ok` for checking array length",
+    "issue": "Changed `assert.equal` to `assert.ok` for checking array length",
+    "resolution": "`assert.ok(laksaResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778957862.5709944,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js changed `assert.equal` to `assert.ok` for checking array length",
+    "issue": "Changed `assert.equal` to `assert.ok` for checking array length",
+    "resolution": "`assert.ok(missingResults.length, 0);`"
+  },
+  {
+    "timestamp": 1778957862.5749025,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js changed `assert.equal` to `assert.ok` for checking array length",
+    "issue": "Changed `assert.equal` to `assert.ok` for checking array length",
+    "resolution": "`assert.ok(emptyQueryResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778957862.5794156,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js changed `assert.equal` to `assert.ok` for checking array length",
+    "issue": "Changed `assert.equal` to `assert.ok` for checking array length",
+    "resolution": "`assert.ok(multipleMatchesResults.length > 1);`"
+  },
+  {
+    "timestamp": 1778957881.141063,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js inconsistent spacing around colon in `basestate` object",
+    "issue": "Inconsistent spacing around colon in `baseState` object",
+    "resolution": "Replace `selectedRestaurantId:'midnight-wok'` with `selectedRestaurantId: 'midnight-wok'`"
+  },
+  {
+    "timestamp": 1778957889.7541437,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js inconsistent spacing around the colon in the `basestate` object.",
+    "issue": "Inconsistent spacing around the colon in the `baseState` object.",
+    "resolution": "Replace `selectedRestaurantId:'midnight-wok',` with `selectedRestaurantId:'midnight-wok',`"
+  },
+  {
+    "timestamp": 1778957889.7573557,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js inconsistent spacing around the colon in the `basestate` object.",
+    "issue": "Inconsistent spacing around the colon in the `baseState` object.",
+    "resolution": "Replace `cart: {'mw-1': 2,'mw-3': 1 }` with `cart: {'mw-1': 2, 'mw-3': 1 }`"
+  },
+  {
+    "timestamp": 1778957889.759964,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js inconsistent spacing around the colon in the `basestate` object.",
+    "issue": "Inconsistent spacing around the colon in the `baseState` object.",
+    "resolution": "Replace `promo:'supper5',` with `promo: 'supper5',`"
+  },
+  {
+    "timestamp": 1778957906.4439344,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace `assert.equal` with `assert.ok` for checking array length",
+    "issue": "Replace `assert.equal` with `assert.ok` for checking array length",
+    "resolution": "`assert.ok(burgerResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778957906.4471686,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace `assert.equal` with `assert.ok` for checking array length",
+    "issue": "Replace `assert.equal` with `assert.ok` for checking array length",
+    "resolution": "`assert.ok(veggieResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778957906.4496875,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace `assert.equal` with `assert.ok` for checking array length",
+    "issue": "Replace `assert.equal` with `assert.ok` for checking array length",
+    "resolution": "`assert.ok(laksaResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778957906.451968,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace `assert.equal` with `assert.ok` for checking array length",
+    "issue": "Replace `assert.equal` with `assert.ok` for checking array length",
+    "resolution": "`assert.ok(filteredRestaurants({...baseState, query:'missing dish' }).length, 0);`"
+  },
+  {
+    "timestamp": 1778957910.8401787,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js inconsistent spacing around colon in `basestate` object",
+    "issue": "Inconsistent spacing around colon in `baseState` object",
+    "resolution": "Replace `selectedRestaurantId:'midnight-wok',` with `selectedRestaurantId: 'midnight-wok',`"
+  },
+  {
+    "timestamp": 1778958801.8702586,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id assertions with length checks and direct indexing to avoid brittle tests",
+    "issue": "Replace hardcoded restaurant ID assertions with length checks and direct indexing to avoid brittle tests",
+    "resolution": "`const burgerResults = filteredRestaurants({...baseState, query: 'burger' }); assert.ok(burgerResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778958801.8724408,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id assertions with length checks and direct indexing to avoid brittle tests",
+    "issue": "Replace hardcoded restaurant ID assertions with length checks and direct indexing to avoid brittle tests",
+    "resolution": "`const veggieResults = filteredRestaurants({...baseState, query: 'vegetarian' }); assert.ok(veggieResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778958801.8749855,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id assertions with length checks and direct indexing to avoid brittle tests",
+    "issue": "Replace hardcoded restaurant ID assertions with length checks and direct indexing to avoid brittle tests",
+    "resolution": "`const laksaResults = filteredRestaurants({...baseState, query: 'laksa' }); assert.ok(laksaResults.length > 0);`"
+  },
+  {
+    "timestamp": 1778958801.8780682,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id assertions with length checks and direct indexing to avoid brittle tests",
+    "issue": "Replace hardcoded restaurant ID assertions with length checks and direct indexing to avoid brittle tests",
+    "resolution": "`const missingResults = filteredRestaurants({...baseState, query:'missing dish' }); assert.equal(missingResults.length, 0);`"
+  },
+  {
+    "timestamp": 1778958847.076118,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after comma",
+    "issue": "Missing space after comma",
+    "resolution": "Replace `selectedRestaurantId:'midnight-wok',` with `selectedRestaurantId: 'midnight-wok',`"
+  },
+  {
+    "timestamp": 1778958847.079424,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after comma",
+    "issue": "Missing space after comma",
+    "resolution": "Replace `query:'vegetarian'` with `query: 'vegetarian'`"
+  },
+  {
+    "timestamp": 1778958847.0839515,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after comma",
+    "issue": "Missing space after comma",
+    "resolution": "Replace `query: 'laksa'` with `query: 'laksa'`"
+  },
+  {
+    "timestamp": 1778958847.0886555,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after comma",
+    "issue": "Missing space after comma",
+    "resolution": "Replace `promo:'supper5',` with `promo: 'supper5',`"
+  },
+  {
+    "timestamp": 1778958849.70927,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after comma",
+    "issue": "Missing space after comma",
+    "resolution": "Replace `selectedRestaurantId:'midnight-wok',` with `selectedRestaurantId: 'midnight-wok',`"
+  },
+  {
+    "timestamp": 1778958849.7154183,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after comma",
+    "issue": "Missing space after comma",
+    "resolution": "Replace `query:'vegetarian'` with `query: 'vegetarian'`"
+  },
+  {
+    "timestamp": 1778958849.7201836,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after comma",
+    "issue": "Missing space after comma",
+    "resolution": "Replace `query: 'laksa'` with `query: 'laksa'`"
+  },
+  {
+    "timestamp": 1778958849.725403,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after comma",
+    "issue": "Missing space after comma",
+    "resolution": "Replace `mw-3: 1 }` with `mw-3: 1 }`"
+  },
+  {
+    "timestamp": 1778958849.7299519,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js missing space after comma",
+    "issue": "Missing space after comma",
+    "resolution": "Replace `promo:'supper5',` with `promo: 'supper5',`"
+  },
+  {
+    "timestamp": 1778959343.6512446,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js avoid hardcoding currency code. use a configuration or parameter instead.",
+    "issue": "Avoid hardcoding currency code. Use a configuration or parameter instead.",
+    "resolution": "`currency_code: getCurrencyCodeFromConfig() // Implement getCurrencyCodeFromConfig to fetch the correct currency code`"
+  },
+  {
+    "timestamp": 1778959343.6535091,
+    "keywords": "utkarsh-1912/grab-hack-test test/payment.test.js add tests to cover the new payment processing functionality.",
+    "issue": "Add tests to cover the new payment processing functionality.",
+    "resolution": "```js"
+  },
+  {
+    "timestamp": 1778959580.588566,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js avoid hardcoding currency code.",
+    "issue": "Avoid hardcoding currency code.",
+    "resolution": "`currency_code: details.currency_code || 'SGD'`"
+  },
+  {
+    "timestamp": 1778959580.5919008,
+    "keywords": "utkarsh-1912/grab-hack-test test/payment.test.js add tests for the new `processpayment` function.",
+    "issue": "Add tests for the new `processPayment` function.",
+    "resolution": "```js"
+  },
+  {
+    "timestamp": 1778959721.1788626,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js add currency parameter to support multiple currencies",
+    "issue": "Add currency parameter to support multiple currencies",
+    "resolution": "`export const processPayment = (amount, currency_code) => {`"
+  },
+  {
+    "timestamp": 1778959721.1813798,
+    "keywords": "utkarsh-1912/grab-hack-test src/paymentgate.js use the currency parameter instead of hardcoding",
+    "issue": "Use the currency parameter instead of hardcoding",
+    "resolution": "`currency_code,`"
+  },
+  {
+    "timestamp": 1778959721.1843174,
+    "keywords": "utkarsh-1912/grab-hack-test test/payment.test.js add test cases for processpayment function",
+    "issue": "Add test cases for processPayment function",
+    "resolution": "```\n  test('processPayment with SGD', async () => {\n    // Mock fetch and test the function\n  });\n\n  test('processPayment with MYR', async () => {\n    // Mock fetch and test the function\n  });\n  ```"
+  },
+  {
+    "timestamp": 1778960608.436086,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id checks with more robust assertions.",
+    "issue": "Replace hardcoded restaurant ID checks with more robust assertions.",
+    "resolution": "```javascript\n  test('filters restaurants by restaurant, cuisine, tag, and menu text', () => {\n    const burgerResults = filteredRestaurants({...baseState, query: 'burger' });\n    assert.ok(burgerResults.length > 0 && burgerResults[0].id ==='supper-club');\n    const veggieResults = filteredRestaurants({...baseState, query: 'vegetarian' });\n    assert.ok(veggieResults.length > 0 && veggieResults[0].id === 'green-tiffin');\n    const laksaResults = filteredRestaurants({...baseState, query: 'laksa' });\n    assert.ok(laksaResults.length > 0 && laksaResults[0].id === 'noodle-hour');\n    const missingResults = filteredRestaurants({...baseState, query: 'missing dish' });\n    assert.equal(missingResults.length, 0);\n  });\n  ```"
+  },
+  {
+    "timestamp": 1778960942.0005202,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id checks with length checks to avoid brittle tests.",
+    "issue": "Replace hardcoded restaurant ID checks with length checks to avoid brittle tests.",
+    "resolution": "`assert.ok(filteredRestaurants({...baseState, query: 'burger' }).length > 0);`"
+  },
+  {
+    "timestamp": 1778960942.0040681,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js ensure the test for empty cart in `totals` function correctly asserts all fees and totals are zero.",
+    "issue": "Ensure the test for empty cart in `totals` function correctly asserts all fees and totals are zero.",
+    "resolution": "`assert.equal(result.total, 0);`"
+  },
+  {
+    "timestamp": 1778961433.0852761,
+    "keywords": "utkarsh-1912/grab-hack-test `test/app.test.js` add test for empty query in `filteredrestaurants`",
+    "issue": "Add test for empty query in `filteredRestaurants`",
+    "resolution": "`test('handles empty query in filteredRestaurants', () => { const results = filteredRestaurants({...baseState, query: '' }); assert.equal(results.length, restaurants.length); });`"
+  },
+  {
+    "timestamp": 1778961433.0890617,
+    "keywords": "utkarsh-1912/grab-hack-test `test/app.test.js` add test for special characters in `filteredrestaurants`",
+    "issue": "Add test for special characters in `filteredRestaurants`",
+    "resolution": "`test('handles special characters in filteredRestaurants', () => { const results = filteredRestaurants({...baseState, query: '!@#' }); assert.equal(results.length, 0); });`"
+  },
+  {
+    "timestamp": 1778961910.714135,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js improved readability by removing unnecessary backticks.",
+    "issue": "Improved readability by removing unnecessary backticks.",
+    "resolution": "`const burgerResults = filteredRestaurants({...baseState, query: 'burger' });`"
+  },
+  {
+    "timestamp": 1778961910.7176943,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js improved readability by removing unnecessary backticks.",
+    "issue": "Improved readability by removing unnecessary backticks.",
+    "resolution": "`const vegetarianResults = filteredRestaurants({...baseState, query:'vegetarian' });`"
+  },
+  {
+    "timestamp": 1778961910.7204416,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js improved readability by removing unnecessary backticks.",
+    "issue": "Improved readability by removing unnecessary backticks.",
+    "resolution": "`const laksaResults = filteredRestaurants({...baseState, query: 'laksa' });`"
+  },
+  {
+    "timestamp": 1778961910.7229319,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js improved readability by removing unnecessary backticks.",
+    "issue": "Improved readability by removing unnecessary backticks.",
+    "resolution": "`assert.equal(filteredRestaurants({...baseState, query: '' }).length, restaurants.length);`"
+  },
+  {
+    "timestamp": 1778961910.7255802,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js improved readability by removing unnecessary backticks.",
+    "issue": "Improved readability by removing unnecessary backticks.",
+    "resolution": "`const result = totals({...baseState, cart: {'mw-1': 2,'mw-3': 1 } });`"
+  },
+  {
+    "timestamp": 1778961910.72813,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js improved readability by removing unnecessary backticks.",
+    "issue": "Improved readability by removing unnecessary backticks.",
+    "resolution": "`const result = totals({...baseState, service: 'pickup', priority: true, promo:'supper5', cart: {'mw-1': 2 } });`"
+  },
+  {
+    "timestamp": 1778961943.3108408,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js replace hardcoded restaurant id assertions with length checks and direct indexing to avoid brittle tests",
+    "issue": "Replace hardcoded restaurant ID assertions with length checks and direct indexing to avoid brittle tests",
+    "resolution": "```javascript\n  const burgerResults = filteredRestaurants({...baseState, query: 'burger' });\n  assert.ok(burgerResults.length > 0);\n  assert.equal(burgerResults[0].id,'supper-club');\n  ```"
+  },
+  {
+    "timestamp": 1778962207.1496146,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js use more specific assertions to ensure the correct restaurant is returned.",
+    "issue": "Use more specific assertions to ensure the correct restaurant is returned.",
+    "resolution": "`assert.equal(burgerResults.at(0).id, 'supper-club');`"
+  },
+  {
+    "timestamp": 1778962207.153033,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js use more specific assertions to ensure the correct restaurant is returned.",
+    "issue": "Use more specific assertions to ensure the correct restaurant is returned.",
+    "resolution": "`assert.equal(veggieResults.at(0).id, 'green-tiffin');`"
+  },
+  {
+    "timestamp": 1778962207.156229,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js use more specific assertions to ensure the correct restaurant is returned.",
+    "issue": "Use more specific assertions to ensure the correct restaurant is returned.",
+    "resolution": "`assert.equal(laksaResults.at(0).id, 'noodle-hour');`"
+  },
+  {
+    "timestamp": 1778962459.610905,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js correct typo in `checkout` function from `ren` to `render`.",
+    "issue": "Correct typo in `checkout` function from `ren` to `render`.",
+    "resolution": "`render(checkoutDetails);`"
+  },
+  {
+    "timestamp": 1778962459.6198149,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add test coverage for `totals` function to ensure correct handling of an empty cart.",
+    "issue": "Add test coverage for `totals` function to ensure correct handling of an empty cart.",
+    "resolution": "`it('should return zero for all fees and totals when cart is empty', () => { const result = totals({}); assert.equal(result.total, 0); });`"
+  },
+  {
+    "timestamp": 1778962555.4621248,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js replace hardcoded values for service fees and priority fees with configuration variables.",
+    "issue": "Replace hardcoded values for service fees and priority fees with configuration variables.",
+    "resolution": "`const serviceFee = config.get('SERVICE_FEE');`"
+  },
+  {
+    "timestamp": 1778962555.4653466,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add test coverage for `totals` and `filteredrestaurants` functions.",
+    "issue": "Add test coverage for `totals` and `filteredRestaurants` functions.",
+    "resolution": "`it('should return zero totals for an empty cart', () => {... });`"
+  },
+  {
+    "timestamp": 1778962555.4682074,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js correct logical drift in the `checkout` function.",
+    "issue": "Correct logical drift in the `checkout` function.",
+    "resolution": "`render(checkoutComponent);`"
+  },
+  {
+    "timestamp": 1778963094.8006575,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js replace `ren` with `render` to fix logical drift.",
+    "issue": "Replace `ren` with `render` to fix logical drift.",
+    "resolution": "`render(component);`"
+  },
+  {
+    "timestamp": 1778963094.805192,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add test coverage for the `totals` function to ensure it aligns with business rules.",
+    "issue": "Add test coverage for the `totals` function to ensure it aligns with business rules.",
+    "resolution": "`test('totals function should calculate correctly', () => {... });`"
+  },
+  {
+    "timestamp": 1778966181.6614876,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js replace deprecated check for browser environment",
+    "issue": "Replace deprecated check for browser environment",
+    "resolution": "`if (typeof window === 'undefined') {}`"
+  },
+  {
+    "timestamp": 1778966181.672815,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js remove hardcoded values and use configuration or parameters",
+    "issue": "Remove hardcoded values and use configuration or parameters",
+    "resolution": "`const serviceFee = calculateServiceFee(order);`"
+  },
+  {
+    "timestamp": 1778966181.6801283,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js correct logical drift in `checkout` function",
+    "issue": "Correct logical drift in `checkout` function",
+    "resolution": "`render(component);`"
+  },
+  {
+    "timestamp": 1778966181.6882687,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add test coverage for `totals` function",
+    "issue": "Add test coverage for `totals` function",
+    "resolution": "`test('totals function calculates correctly', () => {... });`"
+  },
+  {
+    "timestamp": 1778972450.2361856,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js replace deprecated check for browser environment.",
+    "issue": "Replace deprecated check for browser environment.",
+    "resolution": "`if (typeof window!== 'undefined') {... }`"
+  },
+  {
+    "timestamp": 1778972450.2561765,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js correct logical drift in `checkout` function.",
+    "issue": "Correct logical drift in `checkout` function.",
+    "resolution": "`render(...)` instead of `ren(...)`"
+  },
+  {
+    "timestamp": 1778972450.279837,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add missing test coverage for `totals` function.",
+    "issue": "Add missing test coverage for `totals` function.",
+    "resolution": "`test('totals function calculates correctly', () => {... })`"
+  },
+  {
+    "timestamp": 1778974508.4739676,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js replace deprecated environment check",
+    "issue": "Replace deprecated environment check",
+    "resolution": "`if (typeof window === 'undefined') {}`"
+  },
+  {
+    "timestamp": 1778974508.4809158,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js correct logical drift in `checkout` function",
+    "issue": "Correct logical drift in `checkout` function",
+    "resolution": "`render(component);`"
+  },
+  {
+    "timestamp": 1778974508.4912674,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js add missing test coverage for `totals` function",
+    "issue": "Add missing test coverage for `totals` function",
+    "resolution": "`test('totals function calculates correctly', () => {... });`"
+  },
+  {
+    "timestamp": 1778978386.6115124,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js simplify nested conditional checks for better readability and maintainability.",
+    "issue": "Simplify nested conditional checks for better readability and maintainability.",
+    "resolution": "```js\nexport function cartItems(sourceState = state) {\n  return Object.entries(sourceState.cart)\n   .map(([itemId, qty]) => {\n      const restaurant = restaurants.find(entry => entry.menu.some(item => item.id === itemId));\n      if (!restaurant) return null;\n      const item = restaurant.menu.find(entry => entry.id === itemId);\n      if (!item) return null;\n      return {...item, qty, restaurantName: restaurant.name };\n    })\n   .filter(item => item && item.qty > 0);\n}\n```"
+  },
+  {
+    "timestamp": 1778979441.1748462,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js add test coverage for the new cartitems function",
+    "issue": "Add test coverage for the new cartItems function",
+    "resolution": "```javascript\ntest('cartItems should correctly map cart items to their respective restaurants', () => {\n  const state = {...initialState, cart: { 'item1': 2, 'item2': 0 } };\n  expect(cartItems(state)).toEqual([{ item: menuItems[0], qty: 2, restaurantName: 'Restaurant1' }]);\n});\n```"
+  },
+  {
+    "timestamp": 1778980306.5068223,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js ensure that the function handles cases where `restaurant` is `null`.",
+    "issue": "Ensure that the function handles cases where `restaurant` is `null`.",
+    "resolution": "`if (!restaurant ||!item) return null;`"
+  },
+  {
+    "timestamp": 1778980306.5148,
+    "keywords": "utkarsh-1912/grab-hack-test test/app.test.js enhance the test case to cover more scenarios and edge cases for unknown item ids.",
+    "issue": "Enhance the test case to cover more scenarios and edge cases for unknown item IDs.",
+    "resolution": "`test('ignores unknown item IDs when calculating totals', () => { const result = totals({...baseState, cart: {'mw-1': 1, unknown: 2 } }); assert.equal(result.subtotal, 6.8); assert.equal(result.total, 9.5); // Add more assertions to cover edge cases });`"
+  },
+  {
+    "timestamp": 1778980525.8692758,
+    "keywords": "utkarsh-1912/grab-hack-test src/app.js add test cases for new order flow functions",
+    "issue": "Add test cases for new order flow functions",
+    "resolution": "```javascript\n// Add tests in test/app.test.js\ndescribe('Order Flow Functions', () => {\n  it('should return the correct next status', () => {\n    expect(nextOrderStatus('building', 'delivery')).toBe('processing');\n    expect(nextOrderStatus('processing', 'delivery')).toBe('confirmed');\n    expect(nextOrderStatus('delivered', 'delivery')).toBe('delivered');\n  });\n\n  it('should return the correct status text', () => {\n    expect(statusText({ status: 'building' })).toBe('Build a basket and place a dummy order.');\n    expect(statusText({ status: 'confirmed' })).toBe('Kitchen accepted the test order. Tracking will advance automatically.');\n    expect(statusText({ status: 'delivered' })).toBe('Order delivered. Delivery test flow complete.');\n  });\n\n  it('should return the correct order flow', () => {\n    expect(orderFlow({ service: 'delivery' })).toEqual(orderFlows.delivery);\n    expect(orderFlow({ service: 'pickup' })).toEqual(orderFlows.pickup);\n  });\n});\n```"
+  }
+]
